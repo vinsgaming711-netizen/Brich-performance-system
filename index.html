@@ -1,234 +1,208 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>BRICH Performance System</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171c27"><meta name="application-name" content="BRICH Performance"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="description" content="Brich Performance Portal — team targets, results and practical business insights.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>BRICH Performance Portal</title>
 <style>
-:root{--bg:#f1f4f9;--card:#fff;--ink:#152238;--muted:#718096;--line:#e3e8f0;--accent:#2563eb}
-.dark{--bg:#101827;--card:#1b2739;--ink:#eef4ff;--muted:#a6b3c8;--line:#334155}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
-header{background:#101827;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
-header h2{margin:0;color:#60a5fa}
-main{max-width:1000px;margin:auto;padding:18px}
-.card{background:var(--card);padding:20px;border-radius:16px;margin-bottom:16px;box-shadow:0 4px 18px #00008;border:1px solid var(--line)}
-input,select,textarea,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid var(--line);font-size:16px;background:var(--card);color:var(--ink)}
-button{background:#2563eb;color:white;border:0;font-weight:bold;cursor:pointer}
-button.secondary{background:#475569}
-button.danger{background:#b91c1c}
-h3{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.stat{padding:16px;background:var(--bg);border-radius:12px}
-.stat strong{display:block;font-size:24px;margin-top:8px}
-small,.muted{color:var(--muted)}
-table{width:100%;border-collapse:collapse;min-width:600px}
-td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
-.scroll{overflow:auto}
-.hidden{display:none!important}
-#msg{padding:12px}
-.logo{font-size:24px;font-weight:bold}
-</style>
-</head>
-<body>
-<header>
-<div><h2>BRICH</h2><small style="color:#cbd5e1">Bridge Company Limited</small></div>
-<button style="width:auto;background:#334155" onclick="toggleTheme()">☀ / 🌙</button>
-</header>
-<main>
-<div id="msg"></div>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17243a;background:#f4f8ff}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:760px;margin:auto;padding:18px}
+header{background:#1557a6;color:white;padding:20px;border-radius:18px;margin:12px 0 18px}
+h1{font-size:22px;margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}.muted{color:#68758a;font-size:13px}
+header .muted{color:#c6d3e4}.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #15284408}
+label{display:block;font-weight:650;font-size:13px;margin:12px 0 5px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:white}
+button{border:0;border-radius:11px;padding:12px 15px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:#1769c2;color:white}.secondary{background:#e9eff7;color:#17243a}.full{width:100%;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{font-size:28px;font-weight:800}.pill{display:inline-block;background:#e8f1ff;color:#1557a6;border-radius:30px;padding:5px 9px;font-size:12px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #edf0f5}.row:last-child{border:0}
+.hidden{display:none!important}.notice{padding:10px;border-radius:10px;background:#fff6df;color:#785500;font-size:12px;line-height:1.5}
+.bar{height:9px;background:#e9eef4;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#2477d4}
+.small{font-size:12px;color:#68758a}.danger{color:#a33}.tabs{display:flex;gap:8px;flex-wrap:wrap}
 
-<section id="auth" class="card">
-<h3>BRICH Performance Portal</h3>
-<p class="muted">Sign in or create your account.</p>
-<input id="name" placeholder="Full name (for registration)">
-<input id="email" type="email" placeholder="Email address">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="signup()">Create Account</button>
-<button class="secondary" onclick="login()">Sign In</button>
-</section>
+.admin-hero{background:linear-gradient(135deg,#123d78,#2477d4);color:#fff;border-radius:18px;padding:19px;margin:12px 0}
+.admin-hero .eyebrow{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:#c5d8e8;font-weight:800}
+.admin-hero h2{font-size:22px;margin:5px 0}.admin-hero p{color:#d4e2ed;font-size:13px;margin:0}
+.stat-card{background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:14px;box-shadow:0 3px 12px #15284408}
+.stat-card .stat-label{font-size:12px;color:#68758a}.stat-card .stat-value{font-size:25px;font-weight:850;margin-top:3px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.section-head h2{margin:0}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.podium-card{background:#f5f8fc;border:1px solid #e5ebf3;border-radius:14px;padding:11px 7px;text-align:center;min-width:0}
+.podium-card.first{background:#fff8e7;border-color:#f2d48a;transform:translateY(-5px)}
+.podium-medal{font-size:23px;line-height:1.3}.podium-name{font-size:12px;font-weight:800;overflow-wrap:anywhere;margin:5px 0}
+.podium-score{font-size:20px;font-weight:900;color:#1557a6}.podium-rank{font-size:10px;color:#68758a;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+.rank-list{display:flex;flex-direction:column;gap:9px}
+.rank-item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px;border:1px solid #e8edf3;border-radius:13px;background:#fff}
+.rank-number{height:30px;width:30px;border-radius:10px;background:#eef2f7;display:grid;place-items:center;font-weight:850;font-size:13px}
+.rank-name{font-size:13px;font-weight:800;overflow-wrap:anywhere}.rank-meta{font-size:11px;color:#758197;margin-top:2px}
+.rank-score{font-size:16px;font-weight:900;text-align:right}.rank-progress{height:6px;background:#edf1f5;border-radius:20px;overflow:hidden;margin-top:7px}
+.rank-progress span{display:block;height:100%;background:#2477d4;border-radius:20px}
+.rank-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rank-search{margin:0 0 12px}
+.admin-subtitle{font-size:12px;color:#68758a;line-height:1.5;margin-top:-5px}
 
-<section id="app" class="hidden">
-<div class="card">
-<h3 id="welcome">Dashboard</h3>
-<p id="roleLabel" class="muted"></p>
-<button class="secondary" onclick="logout()">Log Out</button>
-</div>
+.business-advice{margin-top:14px;padding:14px;border:1px solid #d9e6f7;border-radius:15px;background:linear-gradient(145deg,#f7faff,#eef5ff)}
+.advice-heading{display:flex;align-items:center;gap:10px;margin-bottom:10px;color:#18385f}
+.advice-icon{width:34px;height:34px;display:grid;place-items:center;background:#fff;border:1px solid #dce8f7;border-radius:11px;font-size:19px}
+.advice-heading strong{display:block;font-size:14px}.advice-heading small{display:block;color:#718096;font-size:11px;margin-top:2px}
+.advice-list{display:grid;grid-template-columns:1fr;gap:8px}
+.advice-item{background:#fff;border:1px solid #e3ebf5;border-radius:11px;padding:10px 11px;font-size:12px;line-height:1.5;color:#43536a}
+.advice-item b{color:#18385f}.advice-item .advice-tag{display:inline-block;margin-right:5px;font-size:10px;font-weight:850;letter-spacing:.45px;text-transform:uppercase;color:#1769c2}
+.expectation-chart{display:block;width:100%;height:auto;max-height:430px;background:#f4f8ff;border:1px solid #e3ebf5;border-radius:16px;padding:8px}
+@media(min-width:600px){.advice-list{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.podium-card{padding:9px 4px}.podium-name{font-size:11px}.podium-score{font-size:17px}.rank-item{grid-template-columns:30px minmax(0,1fr) auto;gap:7px}}
 
-<div id="collector" class="hidden">
-<div class="card">
-<h3>My Targets & Performance</h3>
-<div class="grid">
-<div class="stat">Weekly Collection Target<strong id="wtarget">0</strong></div>
-<div class="stat">Monthly Target<strong id="mtarget">0</strong></div>
-<div class="stat">Sign-up Target<strong id="starget">10</strong></div>
-</div>
-</div>
-<div class="card">
-<h3>Submit Weekly Report</h3>
-<select id="weekSelect"></select>
-<input id="collection" type="number" min="0" placeholder="Amount collected (GH₵)">
-<input id="signups" type="number" min="0" placeholder="Number of sign-ups">
-<textarea id="notes" placeholder="Notes (optional)"></textarea>
-<button onclick="submitReport()">Submit / Update Report</button>
-</div>
-<div class="card">
-<h3>My Reports</h3><div class="scroll"><table id="myReports"></table></div>
-</div>
-</div>
 
-<div id="admin" class="hidden">
-<div class="card">
-<h3>Admin Controls</h3>
-<input id="month" placeholder="Month (e.g. November)">
-<input id="year" type="number" placeholder="Year" value="2026">
-<select id="weekNo">
-<option value="1">Week 1</option><option value="2">Week 2</option>
-<option value="3">Week 3</option><option value="4">Week 4</option>
-</select>
-<button onclick="createWeek()">Create Reporting Week</button>
-</div>
-<div class="card">
-<h3>Assign Collection Target</h3>
-<select id="staff"></select>
-<input id="monthlyTarget" type="number" placeholder="Monthly collection target (GH₵)">
-<input id="signupTarget" type="number" placeholder="Weekly sign-up target" value="10">
-<button onclick="saveTarget()">Save Target</button>
-</div>
-<div class="card">
-<h3>Staff Accounts</h3>
-<div class="scroll"><table id="staffTable"></table></div>
-<p class="muted">New registrations default to collector. Assign other roles via SQL in Supabase.</p>
-</div>
-<div class="card">
-<h3>Weekly Performance</h3>
-<div class="scroll"><table id="adminReports"></table></div>
-</div>
-</div>
-</section>
-</main>
+.detail-card{border:1px solid #cfe0f7;background:#f8fbff;border-radius:14px;padding:14px;margin-top:12px}
+.detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.view-btn{background:#e8f1ff;color:#1557a6;padding:8px 10px;font-size:12px;margin-top:7px}
+.team-view-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5}
+.team-view-row:last-child{border:0}
+.name-link{background:transparent;color:#1557a6;padding:0;border:0;border-radius:0;text-align:left;font:inherit;font-weight:800;cursor:pointer}
+.name-link:hover{text-decoration:underline}
+#profilePage .card{min-height:60vh}
+.report-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.report-table th,.report-table td{text-align:left;padding:8px 6px;border-bottom:1px solid #e6edf6;vertical-align:top}
+.report-table th{color:#52627a;font-weight:700}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+.summary-tile{background:white;border:1px solid #e2eaf5;border-radius:12px;padding:11px}
+.summary-tile b{display:block;font-size:18px;margin-top:3px;color:#1557a6}
+/* polished dashboard interactions */
+button{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}button:active{transform:scale(.98)}
+.card,.stat-card,.admin-hero{animation:riseIn .38s ease both}
+@keyframes riseIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.admin-hero{box-shadow:0 12px 28px #1557a622;background:radial-gradient(circle at 90% 10%,#5aa5ff66,transparent 36%),linear-gradient(135deg,#102f60,#2477d4)}
+.stat-card{transition:transform .2s ease,box-shadow .2s ease}.stat-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #15284412}
+.status-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:99;background:#102f60;color:white;padding:13px 18px;border-radius:14px;box-shadow:0 12px 32px #10233f44;font-size:13px;font-weight:750;transition:all .25s ease;max-width:calc(100% - 30px);text-align:center}
+.status-toast.show{opacity:1;transform:translate(-50%,0)}
+button.is-loading{opacity:.8;pointer-events:none}.spinner{display:inline-block;width:13px;height:13px;border:2px solid #ffffff70;border-top-color:white;border-radius:50%;vertical-align:-2px;margin-right:7px;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.lowest-card{border:1px solid #ffd7d7;background:linear-gradient(135deg,#fffafa,#fff)}
+.performance-emoji{font-size:17px;margin-right:5px}
+.account-select{font-weight:750;border:2px solid #1769c2;background:#f3f8ff;color:#123d78;padding:14px;border-radius:12px}
+#login h2{font-size:21px}#login .notice{margin-bottom:16px}
 
-<script>
-const SB_URL="https://gerkfhnqlxpmmikwaeld.supabase.co";
-const SB_KEY="sb_publishable_Qmmqs6I-gQ6caJ2FGWZUCw_f7it73tA";
-const sb=supabase.createClient(SB_URL,SB_KEY);
-let user=null,profile=null, weeks=[], targets=[], reports=[], profiles=[];
+@media(min-width:600px){.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.login-welcome{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1f46 0%,#1d4ed8 100%);color:#fff;border-radius:16px;padding:22px 18px;margin:-16px -16px 18px}
+.login-welcome:after{content:"✦";position:absolute;right:18px;top:7px;font-size:68px;color:#ffffff20;line-height:1}
+.login-welcome .welcome-kicker{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800;color:#dce9ff;margin-bottom:7px}
+.login-welcome h2{font-size:25px;line-height:1.15;margin:0 0 7px;color:#fff}
+.login-welcome p{font-size:13px;line-height:1.5;color:#e0f1e9;margin:0;max-width:90%}
+.login-card-title{font-size:17px;margin:0 0 12px}
+.login-welcome{background:linear-gradient(135deg,#0b1f46 0%,#1d4ed8 100%)}
+.login-welcome .welcome-kicker{color:#dce9ff}
+.login-welcome p{color:#eef4ff}
+.primary{background:#174ea6;color:#fff}
+.pill{background:#e8f0ff;color:#174ea6}
 
-function message(s){document.getElementById('msg').innerText=s}
-function toggleTheme(){document.body.classList.toggle('dark')}
-function money(v){return "GH₵ "+Number(v||0).toLocaleString()}
-function show(id,on){document.getElementById(id).classList.toggle('hidden',!on)}
+.brand-header{background:linear-gradient(135deg,#05070b,#171c27);color:#fff;border:1px solid #252b38;padding:22px 20px;border-radius:18px;margin:12px 0 0;box-shadow:0 10px 26px #03071220}
+.brand-header h1{font-size:clamp(19px,4vw,25px);letter-spacing:-.45px;margin:5px 0 7px}
+.brand-header .muted{color:#c5ccd8}
+.header-kicker{font-size:10px;letter-spacing:2px;font-weight:850;color:#91baff}
+.company-signature{text-align:center;font-size:11px;letter-spacing:2.4px;font-weight:900;color:#1c2b43;background:#eaf1fb;border:1px solid #dbe6f5;border-top:0;border-radius:0 0 12px 12px;padding:9px 12px;margin:0 12px 18px}
+button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:active{transform:scale(.975);filter:brightness(.94)}
+.card{animation:cardRise .32s ease both}
+@keyframes cardRise{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#newWelcome{border:0;text-decoration:underline;text-underline-offset:3px}
+#welcomeMessage{transition:opacity .18s ease,transform .18s ease}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-async function signup(){
- const n=document.getElementById('name').value.trim();
- const e=document.getElementById('email').value.trim();
- const p=document.getElementById('pass').value;
- if(!n||!e||!p)return message("Enter your name, email and password.");
- const {data,error}=await sb.auth.signUp({email:e,password:p});
- if(error)return message(error.message);
- if(data.session){
-  await sb.from('profiles').insert({id:data.user.id,full_name:n,role:'collector'});
- }
- message("Registration submitted. If email confirmation is required, confirm your email then sign in.");
-}
-async function login(){
- const e=document.getElementById('email').value.trim();
- const p=document.getElementById('pass').value;
- const {data,error}=await sb.auth.signInWithPassword({email:e,password:p});
- if(error)return message(error.message);
- user=data.user;await start();
-}
-async function logout(){await sb.auth.signOut();location.reload()}
+/* Compact administrator navigation */
+.admin-toolbar{display:flex;align-items:center;gap:12px;margin:12px 0 16px}
+.admin-menu-btn{width:48px;height:46px;border:0;border-radius:13px;background:#101827;color:#fff;font-size:25px;box-shadow:0 5px 14px #0f172a25}
+.admin-menu-label{font-weight:800;color:#18243a}
+.admin-menu-panel{display:none;background:#fff;border:1px solid #dce5f2;border-radius:16px;padding:12px;margin:0 0 16px;box-shadow:0 12px 28px #0f172a12}
+.admin-menu-panel.open{display:grid;grid-template-columns:1fr;gap:8px}
+.admin-menu-panel button{background:#f1f5fb;color:#17345d;border:1px solid #e0e8f3;text-align:left;padding:14px;border-radius:11px;font-weight:750}
+.admin-menu-panel button span{display:block;font-size:12px;font-weight:500;color:#64748b;margin-top:3px}
+.admin-management-card{display:none}
+.admin-management-card.active{display:block}
+.expectation-chart{width:100%;height:auto;display:block}
+.expectation-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#64748b;margin:6px 0 12px}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 
-async function start(){
- if(!user)return;
- const r=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
- profile=r.data;
- if(!profile){
-  const nm=document.getElementById('name').value.trim()||user.email.split('@')[0];
-  const ins=await sb.from('profiles').insert({id:user.id,full_name:nm,role:'collector'}).select().single();
-  if(ins.error){message("Profile setup failed: "+ins.error.message);return}
-  profile=ins.data;
- }
- show('auth',false);show('app',true);
- document.getElementById('welcome').innerText="Welcome, "+profile.full_name;
- document.getElementById('roleLabel').innerText="Role: "+profile.role;
- if(profile.role==='admin'){show('admin',true);show('collector',false);await loadAdmin()}
- else {show('collector',true);show('admin',false);await loadCollector()}
-}
+/* Premium business intelligence dashboard */
+#expectationChart{background:linear-gradient(145deg,#f8fbff,#eef4ff);border:1px solid #dce7f7;border-radius:18px;padding:12px 8px;margin-top:12px;overflow:hidden}
+.expectation-chart{width:100%;height:auto;display:block}
+.expectation-legend{gap:14px;font-weight:650}
+.expectation-legend span{display:inline-flex;align-items:center;gap:6px}
+.expectation-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.expectation-metric{background:linear-gradient(145deg,#fff,#f5f8ff);border:1px solid #e1e9f5;border-radius:15px;padding:14px;min-width:0}
+.expectation-metric .metric-label{display:block;color:#64748b;font-size:12px;margin-bottom:5px}
+.expectation-metric strong{font-size:23px;color:#123f83;letter-spacing:-.5px}
+.expectation-metric small{display:block;color:#64748b;font-size:11px;margin-top:3px}
+.stat-card{background:linear-gradient(145deg,#fff,#f2f6ff);border:1px solid #e2eaf6;box-shadow:0 8px 22px #16345b0b}
+#averageScore,#bestScore{color:#174ea6}
 
-async function loadCollector(){
- const w=await sb.from('reporting_weeks').select('*').order('year').order('week_number');
- weeks=w.data||[];
- const t=await sb.from('targets').select('*').eq('user_id',user.id).maybeSingle();
- const target=t.data||{};
- document.getElementById('mtarget').innerText=money(target.monthly_collection_target);
- document.getElementById('wtarget').innerText=money(Number(target.monthly_collection_target||0)/4);
- document.getElementById('starget').innerText=target.weekly_signup_target||10;
- const sel=document.getElementById('weekSelect');sel.innerHTML='';
- weeks.filter(x=>!x.is_closed).forEach(x=>{
-  let o=document.createElement('option');o.value=x.id;
-  o.text=`${x.month_name} ${x.year} - Week ${x.week_number}`;
-  sel.appendChild(o)
- });
- const r=await sb.from('weekly_performance').select('*').eq('user_id',user.id);
- reports=r.data||[];
- document.getElementById('myReports').innerHTML='<tr><th>Week</th><th>Collection</th><th>Sign-ups</th></tr>'+reports.map(x=>{
- let wk=weeks.find(w=>w.id===x.week_id);
- return `<tr><td>${wk?wk.month_name+' W'+wk.week_number:'-'}</td><td>${money(x.collections)}</td><td>${x.signups}</td></tr>`
- }).join('');
-}
+/* BRICH administrator portal */
+.admin-period{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0}
+.admin-period select{max-width:180px;font-weight:700}
+.portal-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+.portal-card{border:0;border-radius:20px;padding:19px;color:#fff;text-align:left;width:100%;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 28px #0f172a18}
+.portal-card.business{background:linear-gradient(135deg,#0b1e3b,#17477f 70%,#b58a35);min-height:220px}
+.portal-card.collectors{background:linear-gradient(135deg,#075b58,#0e9185)}
+.portal-card.activators{background:linear-gradient(135deg,#39206d,#7546b7)}
+.portal-card .portal-icon{font-size:27px}.portal-card h3{font-size:17px;margin:9px 0 5px}.portal-card p{font-size:12px;line-height:1.5;color:#e8efff;margin:0}.portal-link{font-size:12px;font-weight:850;margin-top:13px;color:#fff}
+.portal-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}
+.portal-metric{background:#ffffff17;border:1px solid #ffffff2b;border-radius:12px;padding:10px}.portal-metric small{display:block;color:#dbeafe;font-size:10px}.portal-metric b{display:block;font-size:19px;margin-top:3px}
+.portal-view{background:#fff;border:1px solid #e1e8f2;border-radius:18px;padding:16px;margin:12px 0}
+.portal-view h2{margin:12px 0}.portal-back{background:#e9eff7;color:#142d50}
+.ai-launch{width:100%;padding:16px;border-radius:16px;text-align:left;color:#fff;background:linear-gradient(120deg,#30205e,#563b91 70%,#b48a3a);box-shadow:0 8px 20px #39206d22}
+.ai-launch strong{display:block;font-size:15px}.ai-launch small{display:block;color:#eee8ff;margin-top:4px;font-weight:500}
+.ai-panel{margin-top:12px;padding:15px;border:1px solid #e0d7f2;border-radius:15px;background:#faf8ff}
+.ai-result{padding:12px;border:1px solid #e8e1f4;background:white;border-radius:12px;margin:8px 0;font-size:13px;line-height:1.5}.ai-result b{color:#3f286e}
+.portal-view[hidden],.ai-panel[hidden]{display:none!important}
+@media(min-width:650px){.portal-grid{grid-template-columns:1.2fr 1fr 1fr}.portal-card{min-height:225px}}
 
-async function submitReport(){
- const wid=document.getElementById('weekSelect').value;
- if(!wid)return message("No open reporting week available.");
- const col=Number(document.getElementById('collection').value);
- const su=Number(document.getElementById('signups').value);
- if(!document.getElementById('collection').value||!document.getElementById('signups').value)return message("Enter collection and sign-up figures.");
- const payload={user_id:user.id,week_id:Number(wid),collections:col,signups:su,notes:document.getElementById('notes').value};
- const {error}=await sb.from('weekly_performance').upsert(payload,{onConflict:'user_id,week_id'});
- if(error)return message(error.message);
- message("Weekly report saved successfully.");
- await loadCollector();
-}
 
-async function loadAdmin(){
- const a=await sb.from('profiles').select('*').order('full_name');
- profiles=a.data||[];
- const t=await sb.from('targets').select('*');targets=t.data||[];
- const w=await sb.from('reporting_weeks').select('*').order('year').order('week_number');
- weeks=w.data||[];
- const r=await sb.from('weekly_performance').select('*');reports=r.data||[];
- document.getElementById('staff').innerHTML=profiles.map(x=>`<option value="${x.id}">${x.full_name} (${x.role})</option>`).join('');
- document.getElementById('staffTable').innerHTML='<tr><th>Name</th><th>Role</th><th>Email/ID</th></tr>'+profiles.map(x=>`<tr><td>${x.full_name}</td><td>${x.role}</td><td>${x.id}</td></tr>`).join('');
- document.getElementById('adminReports').innerHTML='<tr><th>Staff</th><th>Period</th><th>Collection</th><th>Sign-ups</th></tr>'+reports.map(x=>{
- let p=profiles.find(a=>a.id===x.user_id),wk=weeks.find(a=>a.id===x.week_id);
- return `<tr><td>${p?p.full_name:'-'}</td><td>${wk?wk.month_name+' W'+wk.week_number:'-'}</td><td>${money(x.collections)}</td><td>${x.signups}</td></tr>`
- }).join('');
-}
-async function createWeek(){
- const m=document.getElementById('month').value.trim(),y=Number(document.getElementById('year').value),n=Number(document.getElementById('weekNo').value);
- if(!m||!y)return message("Enter month and year.");
- const {error}=await sb.from('reporting_weeks').insert({month_name:m,year:y,week_number:n});
- if(error)return message(error.message);
- message("Reporting week created.");await loadAdmin();
-}
-async function saveTarget(){
- const id=document.getElementById('staff').value;
- const mt=Number(document.getElementById('monthlyTarget').value);
- const st=Number(document.getElementById('signupTarget').value||10);
- if(!id||!document.getElementById('monthlyTarget').value)return message("Select staff and enter a target.");
- const {error}=await sb.from('targets').upsert({user_id:id,monthly_collection_target:mt,weekly_signup_target:st},{onConflict:'user_id'});
- if(error)return message(error.message);
- message("Target saved.");await loadAdmin();
-}
-sb.auth.getSession().then(({data})=>{
- if(data.session){user=data.session.user;start()}
-});
-</script>
-</body>
- </html>
- 
+/* BRICH activator experience */
+#activatorPanel{padding-top:8px}
+#activatorPanel .card:first-child{background:radial-gradient(circle at 92% 4%,#ffffff2c,transparent 34%),linear-gradient(145deg,#211044 0%,#51308a 52%,#087f83 120%);color:#fff;border:1px solid #6b4ca0;box-shadow:0 14px 30px #39206d26;padding:20px}
+#activatorPanel .card:first-child .small,#activatorPanel .card:first-child .admin-subtitle{color:#e7ddff}
+#activatorPanel .card:first-child h2{font-size:22px;color:#fff}
+#activatorPanel .card:first-child label{color:#f3edff}
+#activatorPanel .card:first-child input{border:1px solid #d9c9ff;background:#fff;color:#20113f}
+#activatorPanel .card:first-child button{background:linear-gradient(90deg,#e9b94f,#ffda83);color:#35204d;box-shadow:0 7px 18px #130a2b35}
+#activatorPanel .card:nth-child(2){border-color:#e4d9f5;background:linear-gradient(145deg,#fff,#f8f3ff)}
+#activatorPanel .card:nth-child(2) h2{color:#39206d}
+#activatorPanel .row b{color:#43247a}
+#activatorsPortal{background:radial-gradient(circle at 95% 0%,#e6d7ff 0,transparent 32%),linear-gradient(145deg,#fff 0%,#f8f4ff 55%,#effbfa 100%);border-color:#ded1f2}
+#activatorsPortal h2{color:#43247a}
+#activatorsPortal .summary-tile{background:linear-gradient(145deg,#fff,#f4edff);border-color:#e2d5f5}
+#activatorsPortal .summary-tile b{color:#542f91}
+#activatorsPortal .card{border-color:#e5daf4;box-shadow:0 7px 20px #39206d0b}
+#activatorsPortal .rank-item{background:#fff;border-color:#e6dcf4}
+#activatorsPortal .rank-progress span{background:linear-gradient(90deg,#6841a4,#0c9990)}
+.activator-rank-medal{font-size:21px;line-height:1}
+.activator-rank-percent{font-size:16px;font-weight:900;color:#4f2e83;text-align:right}
+.activator-rank-label{font-size:10px;color:#748096;text-align:right;margin-top:2px}
+.activator-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.activator-podium .podium-card{background:linear-gradient(145deg,#f5efff,#fff);border-color:#e2d5f5}
+.activator-podium .podium-card.first{background:linear-gradient(145deg,#fff5d9,#fff);border-color:#ebc66b}
+.activator-podium .podium-score{color:#542f91}
+#activatorsPortal .benchmark-note{padding:13px;border-radius:13px;background:linear-gradient(100deg,#382064,#60429a);color:white}
+#activatorsPortal .benchmark-note .small{color:#e6dcff}
+#activatorsPortal .benchmark-note b{font-size:23px;color:#ffdc88}
+#legacyAdminReports> *{display:none}
+#legacyAdminReports> *.active{display:block}
+.admin-detail-back{display:flex;align-items:center;gap:8px;background:#edf2fa;color:#17345d;margin-bottom:13px}
+@media(max-width:420px){.activator-podium .podium-card{padding:9px 4px}.activator-podium .podium-score{font-size:17px}}
+
+
+/* Elevated collector directory and appraisal archive */
+#staffDirectoryCard{background:linear-gradient(145deg,#f5f8ff,#fff 48%,#f0fbf8);border:1px solid #d7e5f5;border-radius:22px;padding:18px;box-shadow:0 14px 34px #173b6414}
+#staffDirectoryCard .section-head h2{color:#173d70;font-size:20px}
+#staffDirectoryCard .tabs{background:#e9f1fb;padding:6px;border-radius:14px;gap:7px}
+#staffDirectoryCard .tabs button{flex:1;border-radius:11px}
+#directoryCollectors,#directoryActivators{background:#fff;border:1px solid #e3ebf5;border-radius:17px;padding:13px;margin-top:14px}
+#directoryCollectors h3,#directoryActivators h3{color:#174b83}
+#directoryCollectorRows .rank-item,#directoryActivatorRows .rank-item{background:linear-gradient(110deg,#f1f7ff,#f3fbf8);border:1px solid #e1eaf5;border-radius:14px;padding:12px;margin:9px 0}
+.appraisal-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f1f6ff;padding:12px;border-radius:14px;margin:14px 0}
+.appraisal-toolbar label{margin:0;color:#174b83}.appraisal-toolbar input{max-width:190px}
+.appraisal-week{border:1px solid #dce7f4;border-radius:16px;padding:14px;margin:11px 0;background:linear-gradient(140deg,#fff,#f5f9ff)}
+.appraisal-week.closed{border-color:#b8e2d0;background:linear-gradient(140deg,#f1fbf6,#fff)}
+.appraisal-week-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.appraisal-week h3{margin:0;color:#173d70;font-size:16px}.appraisal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.appraisal-stat{background:#edf4ff;border-radius:11px;padding:10px;min-width:0}.appraisal-stat small{display:block;color:#64748b;font-size:10px}.appraisal-stat b{display:block;color:#174b83;font-size:15px;margin-top:3px;overflow-wrap:anywhere}
+.appraisal-action{background:#1557a6;color:white}.appraisal-action.reopen{background:#a45b13}.monthly-appraisal-card{background:linear-gradient(135deg,#102e55,#176c79);color:#fff;padding:16px;border-radius:18px;margin-top:18px}
+.monthly-appraisal-card h3{margin:0 0 6px}.monthly-appraisal-card .small{color:#d4e8f4}.monthly-appraisal-card .appraisal-stat{background:#ffffff18}.monthly-appraisal-ca
